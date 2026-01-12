@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}投稿を編集{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">投稿を編集</h1>
+
+<div class="card mb-4">
+  <div class="card-body">
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <button type="submit" class="btn btn-success">
+        更新する
+      </button>
+    </form>
+
+  </div>
+</div>
+
+<a href="{% url 'post_detail' post.pk %}" class="btn btn-link">
+  &laquo; 戻る
+</a>
+
+{% endblock %}
+

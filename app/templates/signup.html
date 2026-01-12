@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>ユーザー登録</title></head>
+<body>
+  <nav>
+    {% if user.is_authenticated %}
+      こんにちは、{{ user.username }} さん |
+      <a href="{% url 'logout' %}">ログアウト</a>
+    {% else %}
+      <a href="{% url 'login' %}">ログイン</a>
+      <a href="{% url 'signup' %}">ユーザー登録</a>
+    {% endif %}
+    <hr>
+  </nav>
+
+  <h2>ユーザー登録</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">登録</button>
+  </form>
+</body>
+</html>

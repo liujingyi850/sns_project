@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}投稿の削除{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">投稿の削除</h1>
+
+<div class="alert alert-danger">
+  <h4 class="alert-heading">本当に削除しますか？</h4>
+  <p>以下の投稿を削除すると、元に戻せません。</p>
+  <hr>
+  <p><strong>タイトル：</strong> {{ post.title }}</p>
+  <p><strong>内容：</strong> {{ post.content }}</p>
+</div>
+
+<form method="post" class="d-flex gap-2">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger">
+    はい、削除します
+  </button>
+  <a href="{% url 'post_detail' post.pk %}" class="btn btn-secondary">
+    いいえ、キャンセルします
+  </a>
+</form>
+
+{% endblock %}
+
